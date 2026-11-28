@@ -230,4 +230,10 @@
     <string name="NewMod.Roles.NeutralRoles.S1.Collector.Tab.Inventory">[size=65%][color=#F23D3D]Violence {0}[/color] | [color=#B833F0]Ability {1}[/color] | [color=#4F9DFF]Fate {2}[/color][nl]Conversion cost: {3} spare fragments[/size]</string>
     <string name="NewMod.Roles.NeutralRoles.S1.Nomad.Tab.Journey">[size=65%]Stops: {0}/{1} | Stay {2}s at each new destination.[/size]</string>
     <string name="NewMod.Roles.NeutralRoles.WraithCaller.Tab.HuntDuration">[size=65%]Hunt duration: [color=#BD80FF]{0}s[/color].[/size]</string>
+    <string name="NewMod.Chat.SwitchUsage">Type /imp or /all on its own to switch chats, then send your message.</string>
+    <string name="NewMod.Chat.Unavailable">Impostor chat requires a meeting, a living impostor, and the host option enabled. Nothing was sent. Use /all for public chat.</string>
+    <string name="NewMod.Chat.ImpostorSelected">Impostor chat selected. Your messages now go only to living impostors. Type /all to return to public chat.</string>
+    <string name="NewMod.Chat.PublicSelected">Public chat selected. Your messages now go to the normal meeting or ghost chat.</string>
+    <string name="NewMod.Chat.PrivateQuickChat">Quick chat was not sent. Type a message for impostors, or use /all before sending public quick chat.</string>
+    <string name="NewMod.Chat.Header">IMPOSTOR CHAT</string>
 </resources>

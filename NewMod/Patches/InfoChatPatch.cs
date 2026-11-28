@@ -49,7 +49,7 @@ public static class InfoChatPatch
 
         if (command == "/help")
         {
-            reply = "<color=#D96BFF>NewMod commands</color>\n/roles: list roles\n/r <name>: explain a role\n/factions: explain factions\n/gamemodes: list game modes";
+            reply = "<color=#D96BFF>NewMod commands</color>\n/roles: list roles\n/r <name>: explain a role\n/factions: explain factions\n/gamemodes: list game modes\n/imp: switch to impostor chat during meetings\n/all: switch to public chat";
         }
         else if (command is "/role" or "/r" or "/roles")
         {
