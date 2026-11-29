@@ -10,6 +10,7 @@ using UnityEngine;
 
 namespace NewMod.Patches.Roles.Visionary;
 
+[RegisterEventContainer]
 public static class VisionaryMeetingEvents
 {
     [RegisterEvent]

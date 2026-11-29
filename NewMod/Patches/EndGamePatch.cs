@@ -15,6 +15,7 @@ using NewMod.Utilities;
 
 namespace NewMod.Patches;
 
+[RegisterEventContainer]
 public static class CustomEndGame
 {
     internal static bool IsMatchReady { get; set; }

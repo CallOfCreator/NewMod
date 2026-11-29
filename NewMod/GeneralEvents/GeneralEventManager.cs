@@ -17,6 +17,7 @@ using Random = UnityEngine.Random;
 
 namespace NewMod.GeneralEvents;
 
+[RegisterEventContainer]
 public static class GeneralEventManager
 {
     private static uint _nextTypeId;

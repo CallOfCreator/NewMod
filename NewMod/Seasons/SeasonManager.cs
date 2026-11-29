@@ -3,8 +3,10 @@ using System.Collections.Generic;
 using System.Linq;
 using System.Reflection;
 using HarmonyLib;
-using MiraAPI.Events;
 using MiraAPI.GameModes;
+using MiraAPI.GameOptions;
+using MiraAPI.Hud;
+using MiraAPI.Modifiers;
 using MiraAPI.PluginLoading;
 using NewMod.GeneralEvents;
 using DateTime = Il2CppSystem.DateTime;
@@ -110,21 +112,12 @@ public static class SeasonManager
             roleQueue[pluginInfo] = roles;
         }
 
-        var registerModifier = GetPrivateMethod("RegisterModifier", typeof(Type), typeof(MiraPluginInfo));
-
-        var registerOptions = GetPrivateMethod("RegisterOptions", typeof(Type), typeof(MiraPluginInfo));
-
-        var registerButton = GetPrivateMethod("RegisterButton", typeof(Type), typeof(MiraPluginInfo));
-
-        var registerGameMode = typeof(CustomGameModeManager).GetMethod(
-            "RegisterGameMode",
-            BindingFlags.Static | BindingFlags.NonPublic,
-            null,
-            [
-            typeof(Type),
-            typeof(MiraPluginInfo)
-        ],
-            null);
+        var contextType = AccessTools.Inner(managerType, "RegistrationContext");
+        var context = Activator.CreateInstance(contextType, pluginInfo, pluginInfo.MiraPlugin, NewMod.Instance, roles);
+        var registerModifier = AccessTools.Method(typeof(ModifierManager), "RegisterModifier");
+        var registerOptions = AccessTools.Method(typeof(ModdedOptionsManager), "RegisterGroup");
+        var registerButton = AccessTools.Method(typeof(CustomButtonManager), "RegisterButton");
+        var registerGameMode = AccessTools.Method(typeof(CustomGameModeManager), "RegisterGameMode");
 
         foreach (var season in ContentSeasons)
         {
@@ -135,59 +128,39 @@ public static class SeasonManager
 
                 roles.Add(type);
 
-                RegisterSeasonEvents(type);
+                NewModEventHandler.RegisterEvents(type);
             }
 
             foreach (var type in season.GetSeasonModifierTypes())
             {
-                if (registerModifier == null || !RegisteredSeasonContent.Add(type)) continue;
+                if (!RegisteredSeasonContent.Add(type)) continue;
 
-                registerModifier.Invoke(null, [type, pluginInfo]);
-                RegisterSeasonEvents(type);
+                registerModifier.Invoke(null, [type, context]);
+                NewModEventHandler.RegisterEvents(type);
             }
 
             foreach (var type in season.GetSeasonOptionTypes())
             {
-                if (registerOptions == null || !RegisteredSeasonContent.Add(type)) continue;
+                if (!RegisteredSeasonContent.Add(type)) continue;
 
-                registerOptions.Invoke(null, [type, pluginInfo]);
+                registerOptions.Invoke(null, [type, context]);
             }
 
             foreach (var type in season.GetSeasonButtonTypes())
             {
-                if (registerButton == null || !RegisteredSeasonContent.Add(type)) continue;
+                if (!RegisteredSeasonContent.Add(type)) continue;
 
-                registerButton.Invoke(null, [type, pluginInfo]);
+                registerButton.Invoke(null, [type, context]);
             }
 
             foreach (var type in season.GetSeasonGamemodeTypes())
             {
-                if (registerGameMode == null || !RegisteredSeasonContent.Add(type)) continue;
+                if (!RegisteredSeasonContent.Add(type)) continue;
 
-                registerGameMode.Invoke(null, [type, pluginInfo]);
+                registerGameMode.Invoke(null, [type, context]);
             }
         }
-    }
 
-    public static void RegisterSeasonEvents(Type type)
-    {
-        foreach (var method in AccessTools.GetDeclaredMethods(type))
-        {
-            var attribute = method.GetCustomAttribute<RegisterEventAttribute>();
-
-            if (attribute == null || !method.IsStatic)
-                continue;
-
-            var parameters = method.GetParameters();
-
-            if (parameters.Length != 1 || !parameters[0].ParameterType.IsSubclassOf(typeof(MiraEvent))) continue;
-
-            MiraEventManager.RegisterEventHandler(parameters[0].ParameterType, method, attribute.Priority);
-        }
-    }
-
-    private static MethodInfo GetPrivateMethod(string name, params Type[] parameterTypes)
-    {
-        return typeof(MiraPluginManager).GetMethod(name, BindingFlags.Static | BindingFlags.NonPublic, null, parameterTypes, null);
+        AccessTools.Method(typeof(MiraPluginInfo), "SavePublicCollections").Invoke(pluginInfo, null);
     }
 }

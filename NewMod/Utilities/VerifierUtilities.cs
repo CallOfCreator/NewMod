@@ -39,6 +39,7 @@ public enum VerifierFactFlags : byte
     UsedAbility = 8,
 }
 
+[RegisterEventContainer]
 public static class VerifierUtilities
 {
     public static readonly Dictionary<byte, VerifierFactFlags> RoundFacts = [];

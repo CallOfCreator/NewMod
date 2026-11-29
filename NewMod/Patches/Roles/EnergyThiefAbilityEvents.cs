@@ -10,6 +10,7 @@ using Reactor.Utilities;
 
 namespace NewMod.Patches.Roles;
 
+[RegisterEventContainer]
 public static class EnergyThiefAbilityEvents
 {
     [RegisterEvent]

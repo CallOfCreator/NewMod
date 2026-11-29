@@ -1,3 +1,5 @@
+using System;
+using System.Reflection;
 using MiraAPI.Events;
 using MiraAPI.Events.Vanilla.Gameplay;
 using NewMod.Components;
@@ -13,8 +15,54 @@ using Object = UnityEngine.Object;
 
 namespace NewMod;
 
+[RegisterEventContainer]
 public static class NewModEventHandler
 {
+    public static void RegisterHandlers()
+    {
+        Type[] types =
+        [
+            typeof(MatchSummaryTracker),
+            typeof(Buttons.Roles.CallWraithButton),
+            typeof(Buttons.Roles.OfferChampionButton),
+            typeof(GeneralEvents.Season1.AbilityExchangeGE),
+            typeof(Modifiers.ExplosiveModifier),
+            typeof(Modifiers.StickyModifier),
+            typeof(Patches.ImpostorChatPatch),
+            typeof(Patches.MeetingAbilityPatch),
+            typeof(Patches.NewBot.NewBotGameOverPatch),
+            typeof(Roles.CrewmateRoles.Aegis),
+            typeof(Roles.CrewmateRoles.Beacon),
+            typeof(Roles.CrewmateRoles.DoubleAgent),
+            typeof(Roles.CrewmateRoles.Specialist),
+            typeof(Roles.CrewmateRoles.S1.WardenRole),
+            typeof(Roles.ImpostorRoles.Revenant),
+            typeof(Roles.NeutralRoles.EgoistRole),
+            typeof(Roles.NeutralRoles.EnergyThief),
+            typeof(Roles.NeutralRoles.Shade),
+            typeof(Roles.ImpostorRoles.Tyrant),
+        ];
+
+        foreach (var type in types)
+            RegisterEvents(type);
+    }
+
+    public static void RegisterEvents(Type type)
+    {
+        foreach (var method in type.GetMethods(BindingFlags.Static | BindingFlags.Public | BindingFlags.NonPublic | BindingFlags.DeclaredOnly))
+        {
+            var attribute = method.GetCustomAttribute<RegisterEventAttribute>();
+            if (attribute == null)
+                continue;
+
+            var parameters = method.GetParameters();
+            if (parameters.Length != 1 || !parameters[0].ParameterType.IsSubclassOf(typeof(MiraEvent)))
+                continue;
+
+            MiraEventManager.RegisterEventHandler(parameters[0].ParameterType, method, attribute.Priority, attribute.InvokeOnSubtype);
+        }
+    }
+
     public static void ResetMatchState()
     {
         Utils.ResetKillTracking();

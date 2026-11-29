@@ -18,6 +18,7 @@ using UnityEngine;
 
 namespace NewMod.Utilities;
 
+[RegisterEventContainer]
 public static class WraithCallerUtilities
 {
     public static readonly HashSet<byte> Traces = [];

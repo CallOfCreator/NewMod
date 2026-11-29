@@ -14,7 +14,7 @@ public static class NewModAsset
 
     // Miscellaneous
     public static LoadableAsset<Sprite> Arrow { get; } = new LoadableBundleAsset<Sprite>("arrow.png", Bundle);
-    public static LoadableResourceAsset NewModLogo { get; } = new("NewMod.Resources.NewModLogo.png");
+    public static LoadableResourceAsset NewModLogo { get; } = new("NewMod.Resources.NewModLogo.png", typeof(NewMod).Assembly);
     public static LoadableAsset<Sprite> MainMenuBackground { get; } = new LoadableBundleAsset<Sprite>("nm_bg_mainmenu.png", Bundle);
     public static LoadableAsset<Sprite> DiscordNormal { get; } = new LoadableBundleAsset<Sprite>("DiscordNormal.png", Bundle);
     public static LoadableAsset<Sprite> DiscordHover { get; } = new LoadableBundleAsset<Sprite>("DiscordHover.png", Bundle);
@@ -28,7 +28,7 @@ public static class NewModAsset
     public static LoadableAsset<GameObject> SlashTray { get; } = new LoadableBundleAsset<GameObject>("SlashTray", Bundle);
     public static LoadableAsset<Sprite> ConfirmIconHover { get; } = new LoadableBundleAsset<Sprite>("confirmOutline", Bundle);
     public static LoadableAsset<Sprite> DenyIconHover { get; } = new LoadableBundleAsset<Sprite>("deniedOutline", Bundle);
-    public static LoadableResourceAsset ResidualTrace { get; } = new("NewMod.Resources.residualTrace.png");
+    public static LoadableResourceAsset ResidualTrace { get; } = new("NewMod.Resources.residualTrace.png", typeof(NewMod).Assembly);
     public static LoadableAsset<Sprite> PowerNodeActive { get; } = new LoadableBundleAsset<Sprite>("active.png", Bundle);
     public static LoadableAsset<Sprite> PowerNodeOvercharged { get; } = new LoadableBundleAsset<Sprite>("overcharged.png", Bundle);
 
@@ -38,15 +38,15 @@ public static class NewModAsset
     public static LoadableAsset<Sprite> FateFragment { get; } = new LoadableBundleAsset<Sprite>("FateFragment.png", Bundle);
 
     // Button icons
-    public static LoadableResourceAsset ShowScreenshotButton { get; } = new("NewMod.Resources.showscreenshot.png");
-    public static LoadableResourceAsset DoomAwakeningButton { get; } = new("NewMod.Resources.doomawakening.png");
-    public static LoadableResourceAsset NecromancerButton { get; } = new("NewMod.Resources.Revive2.png");
+    public static LoadableResourceAsset ShowScreenshotButton { get; } = new("NewMod.Resources.showscreenshot.png", typeof(NewMod).Assembly);
+    public static LoadableResourceAsset DoomAwakeningButton { get; } = new("NewMod.Resources.doomawakening.png", typeof(NewMod).Assembly);
+    public static LoadableResourceAsset NecromancerButton { get; } = new("NewMod.Resources.Revive2.png", typeof(NewMod).Assembly);
     public static LoadableAsset<Sprite> InjectAdrenaline { get; } = new LoadableBundleAsset<Sprite>("injectAdrenaline.png", Bundle);
     public static LoadableAsset<Sprite> InjectSedative { get; } = new LoadableBundleAsset<Sprite>("injectSedative.png", Bundle);
     public static LoadableAsset<Sprite> SubmitResearch { get; } = new LoadableBundleAsset<Sprite>("SubmitResearch.png", Bundle);
     public static LoadableAsset<Sprite> Prank { get; } = new LoadableBundleAsset<Sprite>("Prank.png", Bundle);
-    public static LoadableResourceAsset DeadBodySprite { get; } = new("NewMod.Resources.deadbody.png");
-    public static LoadableResourceAsset Camera { get; } = new("NewMod.Resources.cam.png");
+    public static LoadableResourceAsset DeadBodySprite { get; } = new("NewMod.Resources.deadbody.png", typeof(NewMod).Assembly);
+    public static LoadableResourceAsset Camera { get; } = new("NewMod.Resources.cam.png", typeof(NewMod).Assembly);
     public static LoadableAsset<Sprite> CameraOff { get; } = new LoadableBundleAsset<Sprite>("cam_off.png", Bundle);
 
     public static LoadableAsset<Sprite> ArbitratorLeverage { get; } = new LoadableBundleAsset<Sprite>("ArbitratorLeverage.png", Bundle);
@@ -73,22 +73,22 @@ public static class NewModAsset
     public static LoadableAsset<Sprite> TyrantAlliance { get; } = new LoadableBundleAsset<Sprite>("tyrantAlliance.png", Bundle);
     public static LoadableAsset<Sprite> TyrantRejectAlliance { get; } = new LoadableBundleAsset<Sprite>("tyrantRejectAlliance.png", Bundle);
     public static LoadableAsset<Sprite> TyrantIntimidate { get; } = new LoadableBundleAsset<Sprite>("tyrantIntimidate.png", Bundle);
-    public static LoadableResourceAsset StrikeButton { get; } = new("NewMod.Resources.Strike.png");
+    public static LoadableResourceAsset StrikeButton { get; } = new("NewMod.Resources.Strike.png", typeof(NewMod).Assembly);
     public static LoadableAsset<Sprite> Shield { get; } = new LoadableBundleAsset<Sprite>("Shield.png", Bundle);
-    public static LoadableResourceAsset Slash { get; } = new("NewMod.Resources.Slash.png");
-    public static LoadableResourceAsset VerifyButton { get; } = new("NewMod.Resources.verifier.png");
-    public static LoadableResourceAsset VanillaKillButton { get; } = new("NewMod.Resources.killbutton.png");
-    public static LoadableResourceAsset EnterVoid { get; } = new("NewMod.Resources.EnterVoid.png");
-    public static LoadableResourceAsset WardenSeal { get; } = new("NewMod.Resources.Seal.png");
-    public static LoadableResourceAsset WardenInvestigate { get; } = new("NewMod.Resources.investigate.png");
-    public static LoadableResourceAsset AccuseButton { get; } = new("NewMod.Resources.Accuse.png");
-    public static LoadableResourceAsset DefendButton { get; } = new("NewMod.Resources.Defend.png");
-    public static LoadableResourceAsset ReflectButton { get; } = new("NewMod.Resources.RoleIcons.Reflect.png");
-    public static LoadableResourceAsset DeadlockButton { get; } = new("NewMod.Resources.deadlock.png");
-    public static LoadableResourceAsset OverrideButton { get; } = new("NewMod.Resources.override.png");
-    public static LoadableResourceAsset AnchorButton { get; } = new("NewMod.Resources.anchor.png");
-    public static LoadableResourceAsset WanderButton { get; } = new("NewMod.Resources.wander.png");
-    public static LoadableResourceAsset GroundAbilityButton { get; } = new("NewMod.Resources.GroundAbility.png");
+    public static LoadableResourceAsset Slash { get; } = new("NewMod.Resources.Slash.png", typeof(NewMod).Assembly);
+    public static LoadableResourceAsset VerifyButton { get; } = new("NewMod.Resources.verifier.png", typeof(NewMod).Assembly);
+    public static LoadableResourceAsset VanillaKillButton { get; } = new("NewMod.Resources.killbutton.png", typeof(NewMod).Assembly);
+    public static LoadableResourceAsset EnterVoid { get; } = new("NewMod.Resources.EnterVoid.png", typeof(NewMod).Assembly);
+    public static LoadableResourceAsset WardenSeal { get; } = new("NewMod.Resources.Seal.png", typeof(NewMod).Assembly);
+    public static LoadableResourceAsset WardenInvestigate { get; } = new("NewMod.Resources.investigate.png", typeof(NewMod).Assembly);
+    public static LoadableResourceAsset AccuseButton { get; } = new("NewMod.Resources.Accuse.png", typeof(NewMod).Assembly);
+    public static LoadableResourceAsset DefendButton { get; } = new("NewMod.Resources.Defend.png", typeof(NewMod).Assembly);
+    public static LoadableResourceAsset ReflectButton { get; } = new("NewMod.Resources.RoleIcons.Reflect.png", typeof(NewMod).Assembly);
+    public static LoadableResourceAsset DeadlockButton { get; } = new("NewMod.Resources.deadlock.png", typeof(NewMod).Assembly);
+    public static LoadableResourceAsset OverrideButton { get; } = new("NewMod.Resources.override.png", typeof(NewMod).Assembly);
+    public static LoadableResourceAsset AnchorButton { get; } = new("NewMod.Resources.anchor.png", typeof(NewMod).Assembly);
+    public static LoadableResourceAsset WanderButton { get; } = new("NewMod.Resources.wander.png", typeof(NewMod).Assembly);
+    public static LoadableResourceAsset GroundAbilityButton { get; } = new("NewMod.Resources.GroundAbility.png", typeof(NewMod).Assembly);
 
     // Energy category icons
     public static LoadableAsset<Sprite> AggressionEnergyIcon { get; } = new LoadableBundleAsset<Sprite>("aggression.png", Bundle);
@@ -111,25 +111,25 @@ public static class NewModAsset
     public static LoadableAsset<AudioClip> EnterVoidSFX { get; } = new LoadableBundleAsset<AudioClip>("entervoid.wav", Bundle);
 
     // Role Icons
-    public static LoadableResourceAsset StrikeIcon { get; } = new("NewMod.Resources.RoleIcons.StrikeIcon.png");
-    public static LoadableResourceAsset ReflectIcon { get; } = new("NewMod.Resources.RoleIcons.Reflect.png");
-    public static LoadableResourceAsset TerminatorIcon { get; } = new("NewMod.Resources.RoleIcons.Terminate.png");
-    public static LoadableResourceAsset InjectIcon { get; } = new("NewMod.Resources.RoleIcons.InjectIcon.png");
-    public static LoadableResourceAsset CrownIcon { get; } = new("NewMod.Resources.RoleIcons.CrownIcon.png");
-    public static LoadableResourceAsset WraithIcon { get; } = new("NewMod.Resources.RoleIcons.WraithIcon.png");
-    public static LoadableResourceAsset ShieldIcon { get; } = new("NewMod.Resources.RoleIcons.ShieldIcon.png");
-    public static LoadableResourceAsset RadarIcon { get; } = new("NewMod.Resources.RoleIcons.RadarIcon.png");
-    public static LoadableResourceAsset SlashIcon { get; } = new("NewMod.Resources.RoleIcons.SlashIcon.png");
-    public static LoadableResourceAsset DeployZoneIcon { get; } = new("NewMod.Resources.RoleIcons.DeployzoneIcon.png");
-    public static LoadableResourceAsset ReviveIcon { get; } = new("NewMod.Resources.RoleIcons.ReviveIcon.png");
-    public static LoadableResourceAsset VerifyIcon { get; } = new("NewMod.Resources.RoleIcons.VerifyIcon.png");
-    public static LoadableResourceAsset VoidwalkerIcon { get; } = new("NewMod.Resources.RoleIcons.VoidwalkerIcon.png");
-    public static LoadableResourceAsset WardenIcon { get; } = new("NewMod.Resources.RoleIcons.WardenRoleIcon.png");
-    public static LoadableResourceAsset EnergyThiefIcon { get; } = new("NewMod.Resources.GridBreachAbilityIcon.png");
+    public static LoadableResourceAsset StrikeIcon { get; } = new("NewMod.Resources.RoleIcons.StrikeIcon.png", typeof(NewMod).Assembly);
+    public static LoadableResourceAsset ReflectIcon { get; } = new("NewMod.Resources.RoleIcons.Reflect.png", typeof(NewMod).Assembly);
+    public static LoadableResourceAsset TerminatorIcon { get; } = new("NewMod.Resources.RoleIcons.Terminate.png", typeof(NewMod).Assembly);
+    public static LoadableResourceAsset InjectIcon { get; } = new("NewMod.Resources.RoleIcons.InjectIcon.png", typeof(NewMod).Assembly);
+    public static LoadableResourceAsset CrownIcon { get; } = new("NewMod.Resources.RoleIcons.CrownIcon.png", typeof(NewMod).Assembly);
+    public static LoadableResourceAsset WraithIcon { get; } = new("NewMod.Resources.RoleIcons.WraithIcon.png", typeof(NewMod).Assembly);
+    public static LoadableResourceAsset ShieldIcon { get; } = new("NewMod.Resources.RoleIcons.ShieldIcon.png", typeof(NewMod).Assembly);
+    public static LoadableResourceAsset RadarIcon { get; } = new("NewMod.Resources.RoleIcons.RadarIcon.png", typeof(NewMod).Assembly);
+    public static LoadableResourceAsset SlashIcon { get; } = new("NewMod.Resources.RoleIcons.SlashIcon.png", typeof(NewMod).Assembly);
+    public static LoadableResourceAsset DeployZoneIcon { get; } = new("NewMod.Resources.RoleIcons.DeployzoneIcon.png", typeof(NewMod).Assembly);
+    public static LoadableResourceAsset ReviveIcon { get; } = new("NewMod.Resources.RoleIcons.ReviveIcon.png", typeof(NewMod).Assembly);
+    public static LoadableResourceAsset VerifyIcon { get; } = new("NewMod.Resources.RoleIcons.VerifyIcon.png", typeof(NewMod).Assembly);
+    public static LoadableResourceAsset VoidwalkerIcon { get; } = new("NewMod.Resources.RoleIcons.VoidwalkerIcon.png", typeof(NewMod).Assembly);
+    public static LoadableResourceAsset WardenIcon { get; } = new("NewMod.Resources.RoleIcons.WardenRoleIcon.png", typeof(NewMod).Assembly);
+    public static LoadableResourceAsset EnergyThiefIcon { get; } = new("NewMod.Resources.GridBreachAbilityIcon.png", typeof(NewMod).Assembly);
 
     // Notif Icons
-    public static LoadableResourceAsset SpeedDebuff { get; } = new("NewMod.Resources.NotifIcons.speed_debuff.png");
-    public static LoadableResourceAsset Freeze { get; } = new("NewMod.Resources.NotifIcons.freeze.png");
+    public static LoadableResourceAsset SpeedDebuff { get; } = new("NewMod.Resources.NotifIcons.speed_debuff.png", typeof(NewMod).Assembly);
+    public static LoadableResourceAsset Freeze { get; } = new("NewMod.Resources.NotifIcons.freeze.png", typeof(NewMod).Assembly);
 
     // Shaders
     public static LoadableAsset<Shader> GlitchShader { get; } = new LoadableBundleAsset<Shader>("GlitchFullScreen.shader", Bundle);
@@ -190,5 +190,5 @@ public static class NewModAsset
     public static LoadableAsset<Sprite> WraithSiegeFlag { get; } = new LoadableBundleAsset<Sprite>("flag.png", Bundle);
     public static LoadableAsset<Sprite> WraithSiegeTicket { get; } = new LoadableBundleAsset<Sprite>("ticket.png", Bundle);
     public static LoadableAsset<Sprite> WraithSiegeWraith { get; } = new LoadableBundleAsset<Sprite>("wraith.png", Bundle);
-    public static LoadableResourceAsset WraithSiegeBanish { get; } = new("NewMod.Resources.banish.png");
+    public static LoadableResourceAsset WraithSiegeBanish { get; } = new("NewMod.Resources.banish.png", typeof(NewMod).Assembly);
 }
