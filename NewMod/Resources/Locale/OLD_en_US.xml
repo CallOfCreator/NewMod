@@ -1,16 +1,67 @@
 <?xml version="1.0" encoding="utf-8"?>
 <resources>
+    
+    
    
-    <string name="NewMod.Roles.CrewmateRoles.S1.VerifierRole">Verifier</string>
-    <string name="NewMod.Roles.CrewmateRoles.S1.VerifierRole.IntroBlurb">Check whether a player did what they claim.</string>
-    <string name="NewMod.Roles.CrewmateRoles.S1.VerifierRole.MedDescription">Once per meeting, choose a player and check something they did last round.[nl]You can check tasks, venting, ability use, or whether they were near a body when it was reported.[nl]Only you see the result.</string>
-    <string name="NewMod.Roles.CrewmateRoles.S1.VerifierRole.TabDescription">Once per meeting, choose a player and check an action from last round.[nl]Check tasks, venting, ability use, or proximity to a reported body.[nl]Only you see the result.</string>
-    <string name="NewMod.Roles.CrewmateRoles.S1.VerifierRole.WikiDescription">Once per meeting, choose a player and check something they did last round.[nl]You can check tasks, venting, ability use, or whether they were near a body when it was reported.[nl]Only you see the result.</string>
-    <string name="NewMod.Roles.CrewmateRoles.S1.WardenRole">Warden</string>
-    <string name="NewMod.Roles.CrewmateRoles.S1.WardenRole.IntroBlurb">Watch a room and investigate kills inside it.</string>
-    <string name="NewMod.Roles.CrewmateRoles.S1.WardenRole.MedDescription">Seal your room to block venting and door sabotage. Players can still walk in, leave, and kill.[nl]You see a pulse when someone crosses the room boundary.[nl]If someone is killed inside, inspect the trace for a clue about the attacker.</string>
-    <string name="NewMod.Roles.CrewmateRoles.S1.WardenRole.TabDescription">Seal your room to block venting and door sabotage. Players can still walk in, leave, and kill.[nl]You see a pulse when someone crosses the room boundary.[nl]If someone is killed inside, inspect the trace for a clue about the attacker.</string>
-    <string name="NewMod.Roles.CrewmateRoles.S1.WardenRole.WikiDescription">Seal your room to block venting and door sabotage. Players can still walk in, leave, and kill.[nl]You see a pulse when someone crosses the room boundary.[nl]If someone is killed inside, inspect the trace for a clue about the attacker.</string>
+    
+    
+    <string name="NewMod.Roles.ImpostorRoles.S1.Voidwalker">Voidwalker</string>
+    <string name="NewMod.Roles.ImpostorRoles.S1.Voidwalker.IntroBlurb">Vanish and slip through closed doors.</string>
+    <string name="NewMod.Roles.ImpostorRoles.S1.Voidwalker.MedDescription">Turn invisible and pass through closed doors. You cannot kill until you return.</string>
+    <string name="NewMod.Roles.ImpostorRoles.S1.Voidwalker.TabDescription">Become invisible and pass through closed doors.[nl]You cannot kill while phased.[nl]Return, then attack when your kill cooldown is ready.</string>
+    <string name="NewMod.Roles.ImpostorRoles.S1.Voidwalker.WikiDescription">Become invisible and pass through closed doors.[nl]You cannot kill while phased.[nl]Once you return, you can attack as soon as your normal kill cooldown is ready.</string>
+    <string name="NewMod.Roles.NeutralRoles.S1.ArbitratorRole">Arbitrator</string>
+    <string name="NewMod.Roles.NeutralRoles.S1.ArbitratorRole.IntroBlurb">Predict the meeting's verdict.</string>
+    <string name="NewMod.Roles.NeutralRoles.S1.ArbitratorRole.MedDescription">Earn tokens by correctly accusing or defending players. Reach your goal and survive the meeting to win.</string>
+    <string name="NewMod.Roles.NeutralRoles.S1.ArbitratorRole.TabDescription">Lock a mode and target in time, then vote normally.[nl][color=#FF6868]Accuse:[/color] Score if your target is ejected.[nl][color=#66BFFF]Defend:[/color] Score if they get enough votes but survive.[nl]Defend counts others' votes. Each target earns one token.[nl][color=#FFD166]Win:[/color] Reach your token goal and survive the meeting.[nl][color=#FFD166]Leverage:[/color] Check who voted like you last meeting.</string>
+    <string name="NewMod.Roles.NeutralRoles.S1.ArbitratorRole.WikiDescription">Choose [color=#FF6868]Accuse[/color] or [color=#66BFFF]Defend[/color], then select a player before the selection window[nl]closes.[nl]You can still vote normally after locking your judgment.[nl]Accuse earns a token if they are ejected.[nl]Defend earns a token if they receive enough votes from other players but[nl]survive.[nl]Each target can earn you one token.[nl]Use Leverage between meetings to check whether a nearby player voted the same[nl]way as you last meeting.[nl]Reach your token goal and survive the meeting to win.</string>
+    <string name="NewMod.Roles.NeutralRoles.S1.Collector">Collector</string>
+    <string name="NewMod.Roles.NeutralRoles.S1.Collector.IntroBlurb">Gather fragments and survive a meeting.</string>
+    <string name="NewMod.Roles.NeutralRoles.S1.Collector.MedDescription">Harvest one fragment of each kind and use Manifest. Survive the next meeting to win.</string>
+    <string name="NewMod.Roles.NeutralRoles.S1.Collector.TabDescription">[color=#C26BED]Harvest:[/color] Collect fragments; an arrow reveals you nearby.[nl][color=#C26BED]Manifest:[/color] Spend one of each kind to arm your win.[nl]Everyone is warned. Survive the next meeting to win.[nl]With an incomplete set, spend a matching pair instead:[nl]Violence/Ability finds a fragment; Fate boosts speed.[nl][color=#C26BED]Convert:[/color] Trade spares for a missing kind, keeping one.</string>
+    <string name="NewMod.Roles.NeutralRoles.S1.Collector.WikiDescription">Deaths leave [color=#F23D3D]Violence[/color], [color=#B833F0]Ability[/color] or [color=#4F9DFF]Fate[/color] fragments.[nl]Use Harvest to collect them.[nl]Nearby players briefly see an arrow pointing to you.[nl]Use Manifest with one of each kind to complete your collection, then survive the[nl]next meeting to win.[nl]Everyone is warned when you complete it.[nl]With an incomplete collection, Manifest spends a matching pair: Violence or[nl]Ability highlights the nearest fragment.  Fate briefly increases your speed.[nl]Convert trades spare duplicates for a missing kind, leaving you at least one of[nl]the kind you trade.</string>
+    <string name="NewMod.Roles.NeutralRoles.S1.Nomad">Nomad</string>
+    <string name="NewMod.Roles.NeutralRoles.S1.Nomad.IntroBlurb">Finish routes and survive a meeting.</string>
+    <string name="NewMod.Roles.NeutralRoles.S1.Nomad.MedDescription">Anchor, explore rooms, and Wander back to score routes. Finish your goal and survive the next meeting to win.</string>
+    <string name="NewMod.Roles.NeutralRoles.S1.Nomad.TabDescription">[color=#65D5EB]Route:[/color] Anchor, visit new rooms, then Wander back to score.[nl]Travel between stops and stay briefly in each room.[nl]Revisits keep progress.[nl]Returning briefly blocks one normal kill.[nl][color=#65D5EB]Win:[/color] Finish your routes, then survive the next meeting.</string>
+    <string name="NewMod.Roles.NeutralRoles.S1.Nomad.WikiDescription">Set an [color=#65D5EB]anchor[/color], then visit new rooms.[nl]Travel far enough between stops and spend a short time at each destination.[nl]Backtracking keeps your progress.[nl]Once the route is ready, use Wander to return to your anchor and score.[nl]Each return briefly arms Backtrack, which saves you from one normal kill.[nl]Complete enough routes, then survive the next meeting to win.</string>
+    <string name="NewMod.Roles.NeutralRoles.S1.TerminatorRole">Terminator</string>
+    <string name="NewMod.Roles.NeutralRoles.S1.TerminatorRole.IntroBlurb">Reach your objective and outlast a hunt.</string>
+    <string name="NewMod.Roles.NeutralRoles.S1.TerminatorRole.MedDescription">Survive meetings to unlock an objective. Activate it and outlast the countdown before your armor runs out.</string>
+    <string name="NewMod.Roles.NeutralRoles.S1.TerminatorRole.TabDescription">Everyone knows a Terminator is aboard.[nl]Survive meetings to reveal your objective.[nl]Reach its zone and use Terminate to start the countdown.[nl]Others can track you and break armor, once per player.[nl]Survive to win. Losing all armor defeats you.[nl]Meetings pause the countdown.</string>
+    <string name="NewMod.Roles.NeutralRoles.S1.TerminatorRole.WikiDescription">Everyone is told a Terminator is aboard.[nl]Survive enough meetings to reveal your final objective.[nl]Reach the marked zone and use Terminate to start the countdown.[nl]Everyone can track you and use Terminate up close to break your armor, once per[nl]player.[nl]Stay alive until the countdown ends to win.[nl]Meetings pause it.[nl]Losing all your armor defeats you.</string>
+    <string name="NewMod.Roles.NeutralRoles.S1.Usurper">Usurper</string>
+    <string name="NewMod.Roles.NeutralRoles.S1.Usurper.IntroBlurb">Claim a crown and survive your reign.</string>
+    <string name="NewMod.Roles.NeutralRoles.S1.Usurper.MedDescription">Collect your dead target's crown and hold it publicly. Finish the hold, then survive a later meeting to win.</string>
+    <string name="NewMod.Roles.NeutralRoles.S1.Usurper.TabDescription">[color=#F0B26E]Claim:[/color] Choose a player. Their death drops a crown.[nl]Stand still beside it alone; others can secure it first.[nl][color=#F0B26E]Hold:[/color] Taking it reveals your name and visible crown.[nl]Finish the hold timer outside meetings.[nl]Then survive a meeting that starts afterward to win.</string>
+    <string name="NewMod.Roles.NeutralRoles.S1.Usurper.WikiDescription">Claim a player and collect their crown after they die.[nl]Stand still beside it alone to pick it up.[nl]Others can secure it first.[nl]Taking the crown reveals your name and displays the crown above you while[nl]visible.[nl]Hold it for at least 20 seconds outside meetings, then survive a meeting that[nl]starts afterward.[nl]Meetings pause the timer.[nl]Death or exile stops your victory.</string>
+    <string name="NewMod.RoleTab.Header">{0}You are &lt;b&gt;{1}&lt;/b&gt;&lt;/color&gt;[nl]&lt;size=65%&gt;Faction: {2}&lt;/size&gt;[nl]&lt;size=70%&gt;{3}&lt;/size&gt;[nl]</string>
+    <string name="NewMod.Roles.CrewmateRoles.Aegis.Tab.Details">[nl]&lt;size=65%&gt;{0}Ward: {1:0.#}s | Radius: {2:0.#}&lt;/color&gt;[nl]Cooldown: {3:0.#}s | Uses: {4:0}[nl]Blocks one kill attempt against anyone inside.[nl]&lt;color=#FFCF70&gt;A block breaks the shield.&lt;/color&gt; Other abilities still work.&lt;/size&gt;</string>
+    <string name="NewMod.Roles.CrewmateRoles.Beacon.Tab.Details">[nl]&lt;size=65%&gt;{0}Charges: {1}/{2:0} | +1 per {3:0} tasks&lt;/color&gt;[nl]Snapshot: {4:0.#}s | Cooldown: {5:0.#}s[nl]Opening the map does not spend a charge.[nl]&lt;color=#FFCF70&gt;Comms blocks scans.&lt;/color&gt; Markers are snapshots.&lt;/size&gt;</string>
+    <string name="NewMod.Roles.CrewmateRoles.Specialist.Tab.Details">[nl]&lt;size=65%&gt;{0}Mode: {1} | Scans: {2}/3&lt;/color&gt;[nl]Range: 5 units | Disturbance history: 15s[nl]Scanning takes 1.5s. Stay still. &lt;color=#FFCF70&gt;Comms prevents scans.&lt;/color&gt;&lt;/size&gt;</string>
+    <string name="NewMod.Roles.CrewmateRoles.TheVisionary.Tab.Details">[nl]&lt;size=65%&gt;{0}Cameras: {1:0} | Capture delay: {2:0.#}s&lt;/color&gt;[nl]Release to place. Right-click or Esc cancels.[nl]Others can disable the camera before collection.[nl]&lt;color=#FFCF70&gt;Comms ruins the shot.&lt;/color&gt; Show one photo per meeting.&lt;/size&gt;</string>
+    <string name="NewMod.Roles.ImpostorRoles.PulseBlade.Tab.Timing">&lt;size=65%&gt;Charge: &lt;color=#FF8080&gt;{0:0.#}s&lt;/color&gt; | Recovery: &lt;color=#FF8080&gt;{1:0.#}s&lt;/color&gt;&lt;/size&gt;</string>
+    <string name="NewMod.Roles.ImpostorRoles.PulseBlade.Tab.DashRules">&lt;size=65%&gt;Strike locks your direction. Walls stop the dash.[nl]Misses still use the cooldown.&lt;/size&gt;</string>
+    <string name="NewMod.Roles.ImpostorRoles.Revenant.Tab.State">&lt;size=65%&gt;&lt;color=#B77ADB&gt;State:&lt;/color&gt; {0}&lt;/size&gt;</string>
+    <string name="NewMod.Roles.NeutralRoles.EgoistRole.Tab.Ego">&lt;size=65%&gt;Ego: &lt;color=#CC4D99&gt;{0}&lt;/color&gt;/{1}&lt;/size&gt;</string>
+    <string name="NewMod.Roles.NeutralRoles.EgoistRole.Tab.Opponent">&lt;size=65%&gt;Opponent: &lt;color=#CC4D99&gt;{0}&lt;/color&gt;&lt;/size&gt;</string>
+    <string name="NewMod.Roles.NeutralRoles.EnergyThief.Tab.Energy">&lt;size=65%&gt;Energy: &lt;color=#D96BFF&gt;{0}&lt;/color&gt;/{1}&lt;/size&gt;</string>
+    <string name="NewMod.Roles.NeutralRoles.EnergyThief.Tab.Categories">&lt;size=65%&gt;Resonance: &lt;color=#75E6FF&gt;{0}&lt;/color&gt;/{1} categories&lt;/size&gt;</string>
+    <string name="NewMod.Roles.NeutralRoles.EnergyThief.Tab.BreachCountdown">&lt;size=65%&gt;&lt;color=#FF5CEA&gt;GRID BREACH: {0:F1}s&lt;/color&gt;&lt;/size&gt;</string>
+    <string name="NewMod.Roles.NeutralRoles.EnergyThief.Tab.ObjectiveReady">&lt;size=65%&gt;&lt;color=#75E6A5&gt;Power Node located. Reach it and breach the grid.&lt;/color&gt;&lt;/size&gt;</string>
+    <string name="NewMod.Roles.NeutralRoles.EnergyThief.Tab.Siphoning">&lt;size=65%&gt;&lt;color=#FFD166&gt;Siphoning {0}...&lt;/color&gt;&lt;/size&gt;</string>
+    <string name="NewMod.Roles.NeutralRoles.Shade.Tab.ActiveShadowZones">&lt;size=65%&gt;Active Shadow Zones: &lt;color=#{0}&gt;{1}&lt;/color&gt;&lt;/size&gt;</string>
+    <string name="NewMod.Roles.NeutralRoles.Shade.Tab.PlayersInsideZones">&lt;size=65%&gt;Players inside zones: &lt;color=#{0}&gt;{1}&lt;/color&gt;&lt;/size&gt;</string>
+    <string name="NewMod.Roles.NeutralRoles.WraithCaller.Tab.Sent">&lt;size=70%&gt;Sent: &lt;b&gt;&lt;color=#{0}&gt;{1}&lt;/color&gt;&lt;/b&gt;&lt;/size&gt;</string>
+    <string name="NewMod.Roles.NeutralRoles.WraithCaller.Tab.Kills">&lt;size=70%&gt;Kills: &lt;b&gt;&lt;color=#{0}&gt;{1}&lt;/color&gt;&lt;/b&gt;/&lt;color=#{2}&gt;{3}&lt;/color&gt;&lt;/size&gt;</string>
+    <string name="NewMod.Roles.NeutralRoles.WraithCaller.Tab.KillsRemaining">&lt;size=65%&gt;&lt;color=#{0}&gt;{1} more successful kill{2} to win.&lt;/color&gt;&lt;/size&gt;</string>
+    <string name="NewMod.Roles.NeutralRoles.WraithCaller.Tab.GoalReached">&lt;size=65%&gt;&lt;b&gt;&lt;color=#{0}&gt;Goal reached. Stay alive for victory.&lt;/color&gt;&lt;/b&gt;&lt;/size&gt;</string>
+    <string name="NewMod.Roles.NeutralRoles.WraithCaller.Tab.SummonTip">[size=60%][color=#{0}]Hunts end when time runs out, a meeting starts, or you die.[/color][/size]</string>
+    <string name="NewMod.Roles.NeutralRoles.WraithCaller.Tab.TraceReady">[size=70%][color=#BD80FF]Trace: ready[/color][/size]</string>
+    <string name="NewMod.Roles.NeutralRoles.WraithCaller.Tab.NeedTrace">[size=70%][color=#BD80FF]Trace: needed[/color][/size]</string>
+    <string name="NewMod.Roles.NeutralRoles.WraithCaller.Tab.HuntDuration">[size=65%]Hunt duration: [color=#BD80FF]{0}s[/color].[/size]</string>
+    
+    
     <string name="NewMod.Roles.ImpostorRoles.S1.Deadwire">Deadwire</string>
     <string name="NewMod.Roles.ImpostorRoles.S1.Deadwire.IntroBlurb">Mark a player and gain a power from their next ability.</string>
     <string name="NewMod.Roles.ImpostorRoles.S1.Deadwire.MedDescription">Secretly mark someone with Deadlock.[nl]If they use an ability before the mark expires, gain one power based on its type.[nl]They are notified after capture.[nl]Use Override to spend it. Records expire at meetings.</string>
@@ -54,17 +105,10 @@
     <string name="NewMod.RoleTab.Header">{0}You are &lt;b&gt;{1}&lt;/b&gt;&lt;/color&gt;[nl]&lt;size=65%&gt;Faction: {2}&lt;/size&gt;[nl]&lt;size=70%&gt;{3}&lt;/size&gt;[nl]</string>
     <string name="NewMod.Roles.CrewmateRoles.Aegis.Tab.Details">[nl]&lt;size=65%&gt;{0}Ward: {1:0.#}s | Radius: {2:0.#}&lt;/color&gt;[nl]Cooldown: {3:0.#}s | Uses: {4:0}[nl]Blocks one kill attempt against anyone inside.[nl]&lt;color=#FFCF70&gt;The shield breaks after blocking a kill.&lt;/color&gt; Other abilities still work.&lt;/size&gt;</string>
 
-    <string name="NewMod.Roles.CrewmateRoles.S1.VerifierRole.Tab.Details">[nl]&lt;size=65%&gt;{0}One check per meeting.&lt;/color&gt;[nl]Checks cover actions from the last round.[nl]Body proximity: within {1:0.#} units at report time.[nl]&lt;color=#FFCF70&gt;Unknown&lt;/color&gt; means no body proximity check was recorded.&lt;/size&gt;</string>
-    <string name="NewMod.Roles.CrewmateRoles.S1.WardenRole.Tab.Details">[nl]&lt;size=65%&gt;{0}Seal: {1:0.#}s | Cooldown: {2:0.#}s&lt;/color&gt;[nl]Blocks vents and door sabotage. Walking and attacks remain possible.[nl]&lt;color=#FFCF70&gt;Clue:&lt;/color&gt; {3}[nl]Choose a clue, then inspect a trace left by a kill.&lt;/size&gt;</string>
-    <string name="NewMod.Roles.ImpostorRoles.S1.Deadwire.Tab.Captured">&lt;size=65%&gt;&lt;color=#FF6B72&gt;Captured:&lt;/color&gt; {0}&lt;/size&gt;</string>
-    <string name="NewMod.Roles.ImpostorRoles.S1.Deadwire.Tab.NoCategoryRecorded">&lt;size=65%&gt;&lt;color=#9B9B9B&gt;No category recorded.&lt;/color&gt;&lt;/size&gt;</string>
-    <string name="NewMod.Roles.ImpostorRoles.S1.Deadwire.Tab.OffensiveRewards">&lt;size=65%&gt;&lt;color=#FF6B72&gt;Aggression:&lt;/color&gt; Shorten kill cooldown. &lt;color=#FF6B72&gt;Intelligence:&lt;/color&gt; Track the marked player.&lt;/size&gt;</string>
-    <string name="NewMod.Roles.ImpostorRoles.S1.Deadwire.Tab.UtilityRewards">&lt;size=65%&gt;&lt;color=#FF6B72&gt;Mobility:&lt;/color&gt; Blink forward. &lt;color=#FF6B72&gt;Control:&lt;/color&gt; Jam the marked player. &lt;color=#FF6B72&gt;Protection:&lt;/color&gt; Block one attack.&lt;/size&gt;</string>
-    <string name="NewMod.Roles.ImpostorRoles.S1.MirrorBladeRole.Tab.Armed">armed</string>
-    <string name="NewMod.Roles.ImpostorRoles.S1.MirrorBladeRole.Tab.Idle">idle</string>
-    <string name="NewMod.Roles.ImpostorRoles.S1.MirrorBladeRole.Tab.ReflectState">&lt;size=65%&gt;Reflect state: &lt;color=#C0DCFF&gt;{0}&lt;/color&gt;&lt;/size&gt;</string>
-    <string name="NewMod.Roles.ImpostorRoles.S1.MirrorBladeRole.Tab.Timing">&lt;size=65%&gt;Parry: &lt;color=#C0DCFF&gt;{0:0.#}s&lt;/color&gt; | Cooldown: &lt;color=#C0DCFF&gt;{1:0.#}s&lt;/color&gt;&lt;/size&gt;</string>
-    <string name="NewMod.Roles.ImpostorRoles.S1.MirrorBladeRole.Tab.ParryRules">&lt;size=65%&gt;Your outline warns opponents. You cannot attack until the stance ends.&lt;/size&gt;</string>
+
+    
+    
+    
     <string name="NewMod.Roles.ImpostorRoles.S1.Voidwalker.Tab.Timing">&lt;size=65%&gt;Void: &lt;color=#B388FF&gt;{0:0.#}s&lt;/color&gt; | Cooldown: &lt;color=#9575CD&gt;{1:0.#}s&lt;/color&gt;&lt;/size&gt;</string>
     <string name="NewMod.Roles.ImpostorRoles.S1.Voidwalker.Tab.PhasedRules">&lt;size=65%&gt;&lt;color=#C8A2FF&gt;While phased:&lt;/color&gt; invisible, pass through doors, cannot kill.&lt;/size&gt;</string>
     <string name="NewMod.Roles.ImpostorRoles.S1.Voidwalker.Tab.ReturnRules">&lt;size=65%&gt;&lt;color=#B388FF&gt;After returning:&lt;/color&gt; attack when your normal kill cooldown is ready.&lt;/size&gt;</string>
@@ -88,15 +132,9 @@
     <string name="NewMod.Roles.NeutralRoles.S1.Usurper.Notice.YourCrown">{0}You claimed the crown.&lt;/color&gt;[nl]Everyone knows. Hold it for {1:0}s outside meetings,[nl]then survive a meeting that starts afterward.</string>
     <string name="NewMod.Roles.NeutralRoles.S1.Usurper.Notice.Claimed">{0}{1} has claimed the crown.&lt;/color&gt;[nl]Stop them before they secure their victory.</string>
     <string name="NewMod.Roles.NeutralRoles.S1.Usurper.Tab.SurvivalGoal">&lt;size=65%&gt;&lt;color=#75E6A5&gt;Ready: survive a meeting that starts after preparation.&lt;/color&gt;&lt;/size&gt;</string>
-    <string name="NewMod.Roles.CrewmateRoles.S1.WardenRole.Clue.0">Entry timing</string>
-    <string name="NewMod.Roles.CrewmateRoles.S1.WardenRole.Clue.1">Recent ability</string>
-    <string name="NewMod.Roles.CrewmateRoles.S1.WardenRole.Clue.2">Time inside</string>
 
-    <string name="NewMod.Deadwire.Reward.ReduceKillCooldown">Kill Boost</string>
-    <string name="NewMod.Deadwire.Reward.TrackActor">Track</string>
-    <string name="NewMod.Deadwire.Reward.Blink">Blink</string>
-    <string name="NewMod.Deadwire.Reward.JamActor">Jam</string>
-    <string name="NewMod.Deadwire.Reward.Barrier">Shield</string>
+
+   
     <string name="NewMod.Faction.Apex">Apex</string>
     <string name="NewMod.Faction.Entropy">Entropy</string>
     <string name="NewMod.Faction.Sentinel">Sentinel</string>

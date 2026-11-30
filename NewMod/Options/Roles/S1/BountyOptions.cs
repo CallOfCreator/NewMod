@@ -20,18 +20,18 @@ public sealed class BountyOptions : AbstractOptionGroup<Bounty>
 
     public override string GroupName => MiraLocaleManager.Get("NewMod.Options.Group.Bounty");
 
-    [ModdedNumberOption("Cash Out Cooldown", 10f, 30f, 5f, MiraNumberSuffixes.Seconds)]
+    [ModdedNumberOption("NewMod.Options.Bounty.CashOutCooldown", 10f, 30f, 5f, MiraNumberSuffixes.Seconds)]
     public float CashOutCooldown { get; set; } = 15f;
 
-    [ModdedNumberOption("Cash Out Range", 0.75f, 2.5f, 0.25f, MiraNumberSuffixes.Distance)]
+    [ModdedNumberOption("NewMod.Options.Bounty.CashOutRange", 0.75f, 2.5f, 0.25f, MiraNumberSuffixes.Distance)]
     public float CashOutRange { get; set; } = 1f;
 
-    [ModdedNumberOption("Escort Range", 1f, 4f, 0.25f, MiraNumberSuffixes.Distance)]
+    [ModdedNumberOption("NewMod.Options.Bounty.EscortRange", 1f, 4f, 0.25f, MiraNumberSuffixes.Distance)]
     public float EscortRange { get; set; } = 2f;
 
-    [ModdedNumberOption("Escort Duration", 10f, 45f, 5f, MiraNumberSuffixes.Seconds)]
+    [ModdedNumberOption("NewMod.Options.Bounty.EscortDuration", 10f, 45f, 5f, MiraNumberSuffixes.Seconds)]
     public float EscortDuration { get; set; } = 25f;
 
-    [ModdedNumberOption("Collection Duration", 5f, 20f, 1f, MiraNumberSuffixes.Seconds)]
+    [ModdedNumberOption("NewMod.Options.Bounty.CollectionDuration", 5f, 20f, 1f, MiraNumberSuffixes.Seconds)]
     public float CollectionDuration { get; set; } = 10f;
 }
