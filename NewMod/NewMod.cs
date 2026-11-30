@@ -57,15 +57,17 @@ public class NewMod : BasePlugin, IMiraPlugin
     }
 
     public string OptionsTitleText => "NewMod";
+    public bool ForceRegisterEvents => false;
 
     public NewMod()
     {
-        MiraLocaleManager.Register("com.callofcreator.newmod");
+        MiraLocaleManager.Register(Id, typeof(NewMod).Assembly);
     }
 
     public override void Load()
     {
         Instance = this;
+        NewModEventHandler.RegisterHandlers();
 
         if (Application.platform != RuntimePlatform.Android && ShouldReactUIDebug)
         {

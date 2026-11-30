@@ -132,4 +132,5 @@ public enum CustomRPC
     InjectorFinishSubmission,
     OverclockedRequestPulse,
     OverclockedPulse,
+    ImpostorChat,
 }

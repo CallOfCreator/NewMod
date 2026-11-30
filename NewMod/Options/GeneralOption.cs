@@ -24,6 +24,11 @@ public class GeneralOption : AbstractOptionGroup
     [ModdedToggleOption("NewMod.Options.NewMod.ShouldDeadPlayersSeeRoles")]
     public bool ShouldDeadPlayersSeeRoles { get; set; } = true;
 
+    [ModdedToggleOption("Impostor Chat During Meetings")]
+    public bool EnableImpostorChat { get; set; } = true;
+
+    [ModdedToggleOption("Anonymous Names in Meetings")]
     [ModdedToggleOption("NewMod.Options.NewMod.EnableAnonymousNamesInMeetings")]
+    
     public bool EnableAnonymousNamesInMeetings { get; set; } = false;
 }

@@ -18,6 +18,7 @@ using UnityEngine;
 
 namespace NewMod.Utilities;
 
+[RegisterEventContainer]
 public static class InjectorUtilities
 {
     public static readonly Dictionary<byte, (byte TargetId, InjectorRole.SerumType Serum, float ReadyAt, float ExpiresAt)> Experiments = [];

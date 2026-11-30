@@ -9,6 +9,7 @@ using DeadwireRole = NewMod.Roles.ImpostorRoles.S1.Deadwire;
 
 namespace NewMod.Patches.Roles.Deadwire;
 
+[RegisterEventContainer]
 public static class DeadwireButtonEvents
 {
     [RegisterEvent]

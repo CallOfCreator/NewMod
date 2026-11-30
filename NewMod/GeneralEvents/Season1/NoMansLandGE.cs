@@ -10,6 +10,7 @@ using UnityEngine;
 
 namespace NewMod.GeneralEvents.Season1;
 
+[RegisterEventContainer]
 public class NoMansLandGE : IGeneralEvent
 {
     public static bool Active { get; private set; }

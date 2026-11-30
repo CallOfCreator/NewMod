@@ -4,6 +4,7 @@ using NewBotController = NewMod.NewBot.NewBot;
 
 namespace NewMod.Patches.NewBot;
 
+[RegisterEventContainer]
 public static class NewBotDummyVotePatch
 {
     [RegisterEvent]

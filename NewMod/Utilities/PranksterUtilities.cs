@@ -17,6 +17,7 @@ using Object = UnityEngine.Object;
 
 namespace NewMod.Utilities;
 
+[RegisterEventContainer]
 public static class PranksterUtilities
 {
     public const string PranksterBodyName = "PranksterCloneBody";
