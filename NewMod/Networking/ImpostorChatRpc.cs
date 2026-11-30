@@ -1,10 +1,13 @@
 using System.Text.RegularExpressions;
 using Hazel;
 using MiraAPI.GameOptions;
+using MiraAPI.Translation;
 using NewMod.Options;
 using NewMod.Patches;
+using NewMod.Utilities;
 using Reactor.Networking.Attributes;
 using Reactor.Networking.Rpc;
+using Reactor.Utilities;
 
 namespace NewMod.Networking;
 
@@ -33,6 +36,9 @@ public class ImpostorChatRpc(NewMod plugin, uint id) : PlayerCustomRpc<NewMod, s
             return;
 
         ImpostorChatAppearance.AddPrivateMessage(source, text);
+
+        if (!source.AmOwner && !ImpostorChatPatch.ImpostorChatActive)
+            Coroutines.Start(CoroutinesHelper.CoNotify(MiraLocaleManager.Get("NewMod.Chat.AllyMessage")));
     }
 
     public static bool CanChat(PlayerControl player)

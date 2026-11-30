@@ -236,4 +236,5 @@
     <string name="NewMod.Chat.PublicSelected">Public chat selected. Your messages now go to the normal meeting or ghost chat.</string>
     <string name="NewMod.Chat.PrivateQuickChat">Quick chat was not sent. Type a message for impostors, or use /all before sending public quick chat.</string>
     <string name="NewMod.Chat.Header">IMPOSTOR CHAT</string>
+    <string name="NewMod.Chat.AllyMessage">[color=#FF6B72]Your impostor ally sent a message.[/color][nl]Type /imp to reply privately.</string>
 </resources>
