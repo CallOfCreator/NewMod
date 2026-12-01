@@ -144,6 +144,7 @@ public static class NewModAsset
     public static LoadableAsset<Shader> NegativeRealityShader { get; } = new LoadableBundleAsset<Shader>("NegativeReality.shader", Bundle);
     public static LoadableAsset<Shader> NightTimeShader { get; } = new LoadableBundleAsset<Shader>("NightTime.shader", Bundle);
     public static LoadableAsset<Shader> EnergyThiefBreak { get; } = new LoadableBundleAsset<Shader>("EnergyThiefBreak.shader", Bundle);
+    public static LoadableAsset<Shader> WraithHuntShader { get; } = new LoadableBundleAsset<Shader>("WraithHaunt.shader", Bundle);
 
     // Textures
     public static LoadableAsset<Texture2D> NoiseTex { get; } = new LoadableBundleAsset<Texture2D>("noise.png", Bundle);

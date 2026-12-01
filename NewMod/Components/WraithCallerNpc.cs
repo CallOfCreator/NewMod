@@ -4,6 +4,8 @@ using Il2CppInterop.Runtime.Attributes;
 using MiraAPI.GameOptions;
 using MiraAPI.Modifiers;
 using MiraAPI.Networking;
+using NewMod.Components.ScreenEffects;
+using NewMod.Components.ScreenEffects.Effects;
 using NewMod.Modifiers.S1;
 using NewMod.Options.Roles;
 using NewMod.Roles.ImpostorRoles.S1;
@@ -87,7 +89,10 @@ public class WraithCallerNpc(IntPtr ptr) : MonoBehaviour(ptr)
         }
 
         if (Target.AmOwner)
+        {
             SoundManager.Instance.PlaySound(NewModAsset.HeartbeatSound.LoadAsset(), false);
+            Camera.main.AddScreenEffect<WraithHuntEffect>();
+        }
     }
 
     [HideFromIl2Cpp]
@@ -102,7 +107,10 @@ public class WraithCallerNpc(IntPtr ptr) : MonoBehaviour(ptr)
         Visual.cosmetics.SetName("Reflected Wraith");
 
         if (Owner.AmOwner)
+        {
             SoundManager.Instance.PlaySound(NewModAsset.HeartbeatSound.LoadAsset(), false);
+            Camera.main.AddScreenEffect<WraithHuntEffect>();
+        }
     }
 
     [HideFromIl2Cpp]
