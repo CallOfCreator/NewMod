@@ -7,7 +7,7 @@ namespace NewMod.Components.ScreenEffects.Effects;
 
 public class WraithHuntEffect : ScreenEffect
 {
-    public float NearDistance = 0.5f;
+    public float NearDistance = 1.25f;
     public float FarDistance = 6f;
     public float FadeSpeed = 3f;
     public float Intensity;
