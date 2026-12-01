@@ -1,6 +1,8 @@
 using System;
 using System.Collections.Generic;
 using MiraAPI.Utilities;
+using NewMod.Components.ScreenEffects;
+using NewMod.Components.ScreenEffects.Effects;
 using NewMod.Utilities;
 using Reactor.Utilities.Attributes;
 using UnityEngine;
@@ -62,6 +64,7 @@ public class FearPulseArea(IntPtr ptr) : MonoBehaviour(ptr)
                 AppliedSpeedMultipliers[localPlayer.PlayerId] = _speedMultiplier;
                 localPlayer.MyPhysics.Speed *= _speedMultiplier;
                 AffectedPlayers.Add(localPlayer.PlayerId);
+                Camera.main.AddScreenEffect<TyrantIntimidateEffect>();
 
                 var speedNotification = Helpers.CreateAndShowNotification("Intimidated: leave the area to restore your speed.", Color.red, spr: NewModAsset.SpeedDebuff.LoadAsset());
                 speedNotification.Text.SetOutlineThickness(0.36f);
