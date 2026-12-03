@@ -36,7 +36,7 @@ public class DebugWindow(nint ptr) : MonoBehaviour(ptr)
     public const float ZoomMax = global::NewMod.DebugWindow.ZoomMax;
     public const float ZoomDefault = 3f;
 
-    public bool CameraControlsOpen => Enabled && _activeTabIdx < Tabs.Count && Tabs[_activeTabIdx].GetType() == typeof(MatchTab);
+    public bool CameraControlsOpen => Enabled && _activeTabIdx < Tabs.Count && Tabs[_activeTabIdx] is MatchTab;
 
     public float Zoom { get; private set; } = ZoomDefault;
 
@@ -104,7 +104,9 @@ public class DebugWindow(nint ptr) : MonoBehaviour(ptr)
 
         _windowRect = GUILayout.Window(_windowId, _windowRect, (Action<int>)(_ => DrawWindow()), Title);
 
-        if ((Input.GetMouseButtonDown(0) || Input.GetMouseButtonDown(1)) && _windowRect.Contains(new Vector2(Input.mousePosition.x, Screen.height - Input.mousePosition.y))) Input.ResetInputAxes();
+        if ((Input.GetMouseButtonDown(0) || Input.GetMouseButtonDown(1)) &&
+            _windowRect.Contains(new Vector2(Input.mousePosition.x, Screen.height - Input.mousePosition.y)))
+            Input.ResetInputAxes();
     }
 
     public void DrawWindow()
@@ -125,7 +127,7 @@ public class DebugWindow(nint ptr) : MonoBehaviour(ptr)
                 continue;
             }
 
-            if (GUILayout.Toggle(_activeTabIdx == i, currentTab.Name, new GUIStyle(GUI.skin.button))) _activeTabIdx = i;
+            if (GUILayout.Toggle(_activeTabIdx == i, currentTab.Name, GUI.skin.button)) _activeTabIdx = i;
         }
 
         GUILayout.EndHorizontal();

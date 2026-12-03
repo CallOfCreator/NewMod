@@ -80,8 +80,6 @@ public static class NewModDebugPanel
         return Div(
             ClassName("nm-debug-panel"),
             Header(),
-            Div(ClassName("nm-debug-row"), Button("Capture current intro", RoleIntroCapture.CaptureCurrent, ClassName("nm-debug-tab")), Button("Capture all intros", RoleIntroCapture.CaptureAll, ClassName("nm-debug-tab"))),
-            Text(RoleIntroCapture.Status, ClassName("nm-debug-muted")),
             Navigation(),
             ScrollView(ClassName("nm-debug-scroll"), PageContent()));
     }
