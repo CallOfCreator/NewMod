@@ -1,5 +1,6 @@
 ﻿using System.Collections.Generic;
 using System.Globalization;
+using NewMod.Components;
 using NewMod.Components.ScreenEffects;
 using NewMod.Components.ScreenEffects.Effects;
 using NewMod.Utilities;
@@ -11,6 +12,8 @@ namespace NewMod.Debugging.Tabs;
 
 public class EffectsTab : IDebugTab
 {
+    public static float FrozenDuration = 6f;
+    public static string FrozenStatus = string.Empty;
     public ScreenEffect SelectedEffect;
     public ScreenEffect InspectedEffect;
     public NightTimeEffect VisibleNightTime;
@@ -39,6 +42,13 @@ public class EffectsTab : IDebugTab
         if (GUILayout.Button("Negative Reality")) AddEffect<NegativeRealityEffect>();
         if (GUILayout.Button("Glitch V2")) AddEffect<ScrDesyncEffect>();
         if (GUILayout.Button("Remove All")) RemoveEffects();
+
+        GUILayout.Label("ABSOLUTE ZERO");
+        GUILayout.Label($"Hold: {FrozenDuration:F1}s");
+        FrozenDuration = GUILayout.HorizontalSlider(FrozenDuration, 1f, 20f);
+        if (GUILayout.Button("Freeze whole map")) PlayFrozenDominion();
+        if (GUILayout.Button("Melt")) AbsoluteZero.MeltAll();
+        GUILayout.Label(FrozenStatus);
 
         DrawShaderProperties();
 
@@ -176,16 +186,18 @@ public class EffectsTab : IDebugTab
 
     public static void PlayEnergyThiefBreak()
     {
-        var effect = Camera.main.GetScreenEffect<EnergyThiefBreakEffect>();
+        Camera.main.AddScreenEffect<EnergyThiefBreakEffect>().Restart();
+    }
 
-        if (effect != null)
-            effect.Restart();
-        else
-            Camera.main.AddScreenEffect<EnergyThiefBreakEffect>();
+    public static void PlayFrozenDominion()
+    {
+        var effect = AbsoluteZero.Create(PlayerControl.LocalPlayer.GetTruePosition(), FrozenDuration);
+        FrozenStatus = effect ? "Freezing map." : "Unavailable on this map or during meetings.";
     }
 
     public static void RemoveEffects()
     {
+        AbsoluteZero.ClearAll();
         Coroutines.Start(CoroutinesHelper.RemoveCameraEffect(Camera.main, 0f));
     }
 }

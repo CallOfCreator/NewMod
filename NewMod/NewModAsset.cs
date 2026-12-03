@@ -110,6 +110,9 @@ public static class NewModAsset
     public static LoadableAsset<AudioClip> GEExitSound { get; } = new LoadableBundleAsset<AudioClip>("ge_exit.wav", Bundle);
     public static LoadableAsset<AudioClip> EnterVoidSFX { get; } = new LoadableBundleAsset<AudioClip>("entervoid.wav", Bundle);
 
+    public static LoadableAsset<AudioClip> FrozenWalkingSound { get; } = new LoadableBundleAsset<AudioClip>("walking-sfx.wav", Bundle);
+    public static LoadableAsset<AudioClip> FrozenStandingSound { get; } = new LoadableBundleAsset<AudioClip>("standing.wav", Bundle);
+
     // Role Icons
     public static LoadableResourceAsset StrikeIcon { get; } = new("NewMod.Resources.RoleIcons.StrikeIcon.png", typeof(NewMod).Assembly);
     public static LoadableResourceAsset ReflectIcon { get; } = new("NewMod.Resources.RoleIcons.Reflect.png", typeof(NewMod).Assembly);
@@ -145,6 +148,8 @@ public static class NewModAsset
     public static LoadableAsset<Shader> NightTimeShader { get; } = new LoadableBundleAsset<Shader>("NightTime.shader", Bundle);
     public static LoadableAsset<Shader> EnergyThiefBreak { get; } = new LoadableBundleAsset<Shader>("EnergyThiefBreak.shader", Bundle);
     public static LoadableAsset<Shader> WraithHuntShader { get; } = new LoadableBundleAsset<Shader>("WraithHaunt.shader", Bundle);
+    public static LoadableAsset<Shader> FrozenGlassShader { get; } = new LoadableBundleAsset<Shader>("FrozenGlass.shader", Bundle);
+    public static LoadableAsset<Shader> FrozenDominionShader { get; } = new LoadableBundleAsset<Shader>("FrozenDominion.shader", Bundle);
     public static LoadableAsset<Shader> TyrantIntimidateShader { get; } = new LoadableBundleAsset<Shader>("TyrantIntimidate.shader", Bundle);
 
     // Textures

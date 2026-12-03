@@ -10,7 +10,7 @@ public sealed class PathfindingTab : IDebugTab
     public void BuildGUI()
     {
         var preview = PathfindingPreview.Current;
-        GUILayout.Label("Routes using current walls and map connections");
+        GUILayout.Label("MAP ROUTES");
         GUILayout.Label(preview ? preview.StartText : "Start: not set");
         GUILayout.Label(preview ? preview.GoalText : "Goal: not set");
         if (GUILayout.Button("Mark start here")) PathfindingPreview.MarkStart();
@@ -27,8 +27,8 @@ public sealed class PathfindingTab : IDebugTab
         if (GUILayout.Button("Test nearest ladder")) PathfindingPreview.TestNearestLadder();
         if (GUILayout.Button("Test nearest zipline")) PathfindingPreview.TestNearestZipline();
         if (GUILayout.Button("Clear preview")) PathfindingPreview.Clear();
-        GUILayout.Label(preview ? preview.StatusText : "Mark a start, move to a destination, then mark the goal.");
+        GUILayout.Label(preview ? preview.StatusText : "Mark start and goal positions.");
         if (preview && preview.traversalReport.Length > 0) GUILayout.Label(preview.traversalReport);
-        GUILayout.Label("Green: start | Pink: goal | Cyan: route. Crossings require using the ladder, zipline or decon door.");
+        GUILayout.Label("Green: start | Pink: goal | Cyan: route");
     }
 }

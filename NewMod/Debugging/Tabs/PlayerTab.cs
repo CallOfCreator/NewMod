@@ -20,8 +20,6 @@ public class PlayerTab : IDebugTab
 
     public void BuildGUI()
     {
-        if (!PlayerControl.LocalPlayer) return;
-
         var players = new List<PlayerControl>();
 
         foreach (var player in PlayerControl.AllPlayerControls)
@@ -110,7 +108,7 @@ public class PlayerTab : IDebugTab
                 SelectedRole = roles[selectedRoleIndex].RoleName;
             }
 
-            GUILayout.Box($"{SelectedRole}");
+            GUILayout.Box(SelectedRole);
 
             if (GUILayout.Button(">"))
             {

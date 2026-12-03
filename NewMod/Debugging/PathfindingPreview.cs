@@ -29,7 +29,7 @@ public sealed class PathfindingPreview(nint ptr) : MonoBehaviour(ptr)
     public LineRenderer startMarker;
     public LineRenderer goalMarker;
     public MapPathRequest request;
-    public string message = "Mark a start, move to a destination, then mark the goal.";
+    public string message = "Mark start and goal positions.";
 
     public static PathfindingPreview Current => ShipStatus.Instance ? ShipStatus.Instance.GetComponent<PathfindingPreview>() : null;
     public string StatusText => request?.Status == PathStatus.Searching ? $"Searching: {request.ExpandedNodes} nodes" : message;
@@ -43,7 +43,7 @@ public sealed class PathfindingPreview(nint ptr) : MonoBehaviour(ptr)
         preview.start = PlayerControl.LocalPlayer.GetTruePosition();
         preview.hasStart = true;
         DrawMarker(preview.startMarker, preview.start);
-        preview.message = "Start marked. Move to the destination and mark the goal.";
+        preview.message = "Start set. Mark the goal next.";
     }
 
     public static void MarkGoal()
@@ -53,7 +53,7 @@ public sealed class PathfindingPreview(nint ptr) : MonoBehaviour(ptr)
         preview.goal = PlayerControl.LocalPlayer.GetTruePosition();
         preview.hasGoal = true;
         DrawMarker(preview.goalMarker, preview.goal);
-        preview.message = "Goal marked. Find path to test the current map.";
+        preview.message = "Goal set. Ready to find a path.";
     }
 
     public static void FindPath()
@@ -62,7 +62,7 @@ public sealed class PathfindingPreview(nint ptr) : MonoBehaviour(ptr)
         preview.StopSearch();
         if (!preview.hasStart || !preview.hasGoal)
         {
-            preview.message = "Mark both the start and goal first.";
+            preview.message = "Set start and goal first.";
             return;
         }
 
@@ -74,7 +74,7 @@ public sealed class PathfindingPreview(nint ptr) : MonoBehaviour(ptr)
         var preview = GetOrCreate();
         if (!preview.hasStart || !preview.hasGoal)
         {
-            preview.message = "Mark both the start and goal first.";
+            preview.message = "Set start and goal first.";
             return;
         }
 
@@ -146,7 +146,7 @@ public sealed class PathfindingPreview(nint ptr) : MonoBehaviour(ptr)
     {
         if (!hasStart || (!tour && !doTask && !hasGoal))
         {
-            message = tour || doTask ? "Mark the start first." : "Mark both the start and goal first.";
+            message = tour || doTask ? "Mark the start first." : "Set start and goal first.";
             return;
         }
 
@@ -329,7 +329,7 @@ public sealed class PathfindingPreview(nint ptr) : MonoBehaviour(ptr)
         probe.Cancel();
         if (test == null)
         {
-            message = "Traversal scan complete. Green: connected | Yellow: isolated | Red: rejected. Details below.";
+            message = "Green: connected | Yellow: isolated | Red: rejected";
             return;
         }
 
@@ -337,7 +337,7 @@ public sealed class PathfindingPreview(nint ptr) : MonoBehaviour(ptr)
 
         if (selected < 0)
         {
-            message = nearest ? $"Nearest {test} was rejected. See the scan report." : $"No {test} found on this map.";
+            message = nearest ? $"Nearest {test} rejected; see report." : $"No {test} found on this map.";
             return;
         }
 
@@ -434,10 +434,10 @@ public sealed class PathfindingPreview(nint ptr) : MonoBehaviour(ptr)
         message = result.Status switch
         {
             PathStatus.Found => $"{result.Points.Length} waypoints | {result.Length:0.0} units | {result.ExpandedNodes} nodes explored | {result.Crossings.Length} crossings",
-            PathStatus.Unreachable => "No route found. Check doors or try a smaller grid spacing through the API.",
-            PathStatus.InvalidEndpoint => "Start or goal overlaps a wall, or lies outside the map. Mark it in open floor space.",
-            PathStatus.Obstructed => "The route became obstructed during the search. Find path again.",
-            PathStatus.LimitReached => "Search limit reached. Try closer endpoints or increase the API node limit.",
+            PathStatus.Unreachable => "No route found.",
+            PathStatus.InvalidEndpoint => "Start or goal is blocked or outside the map.",
+            PathStatus.Obstructed => "Route blocked. Retry the search.",
+            PathStatus.LimitReached => "Search limit reached. Try closer endpoints.",
             _ => "Search cancelled.",
         };
 
