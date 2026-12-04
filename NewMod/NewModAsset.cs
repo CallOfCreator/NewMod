@@ -41,6 +41,8 @@ public static class NewModAsset
     public static LoadableResourceAsset ShowScreenshotButton { get; } = new("NewMod.Resources.showscreenshot.png", typeof(NewMod).Assembly);
     public static LoadableResourceAsset DoomAwakeningButton { get; } = new("NewMod.Resources.doomawakening.png", typeof(NewMod).Assembly);
     public static LoadableResourceAsset NecromancerButton { get; } = new("NewMod.Resources.Revive2.png", typeof(NewMod).Assembly);
+    public static LoadableAsset<Sprite> InjectButton { get; } = new LoadableBundleAsset<Sprite>("Inject.png", Bundle);
+    public static LoadableAsset<Sprite> CleanseButton { get; } = new LoadableBundleAsset<Sprite>("Cleanse.png", Bundle);
     public static LoadableAsset<Sprite> InjectAdrenaline { get; } = new LoadableBundleAsset<Sprite>("injectAdrenaline.png", Bundle);
     public static LoadableAsset<Sprite> InjectSedative { get; } = new LoadableBundleAsset<Sprite>("injectSedative.png", Bundle);
     public static LoadableAsset<Sprite> SubmitResearch { get; } = new LoadableBundleAsset<Sprite>("SubmitResearch.png", Bundle);
@@ -73,9 +75,9 @@ public static class NewModAsset
     public static LoadableAsset<Sprite> TyrantAlliance { get; } = new LoadableBundleAsset<Sprite>("tyrantAlliance.png", Bundle);
     public static LoadableAsset<Sprite> TyrantRejectAlliance { get; } = new LoadableBundleAsset<Sprite>("tyrantRejectAlliance.png", Bundle);
     public static LoadableAsset<Sprite> TyrantIntimidate { get; } = new LoadableBundleAsset<Sprite>("tyrantIntimidate.png", Bundle);
-    public static LoadableResourceAsset StrikeButton { get; } = new("NewMod.Resources.Strike.png", typeof(NewMod).Assembly);
+    public static LoadableAsset<Sprite> StrikeButton { get; } = new LoadableBundleAsset<Sprite>("PulsebladeSlash.png", Bundle);
     public static LoadableAsset<Sprite> Shield { get; } = new LoadableBundleAsset<Sprite>("Shield.png", Bundle);
-    public static LoadableResourceAsset Slash { get; } = new("NewMod.Resources.Slash.png", typeof(NewMod).Assembly);
+    public static LoadableAsset<Sprite> ArcButton { get; } = new LoadableBundleAsset<Sprite>("Arc.png", Bundle);
     public static LoadableResourceAsset VerifyButton { get; } = new("NewMod.Resources.verifier.png", typeof(NewMod).Assembly);
     public static LoadableResourceAsset VanillaKillButton { get; } = new("NewMod.Resources.killbutton.png", typeof(NewMod).Assembly);
     public static LoadableResourceAsset EnterVoid { get; } = new("NewMod.Resources.EnterVoid.png", typeof(NewMod).Assembly);

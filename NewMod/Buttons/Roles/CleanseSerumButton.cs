@@ -13,7 +13,7 @@ public class CleanseSerumButton : CustomActionButton
     public override string Name => "Cleanse";
     public override float Cooldown => 0f;
     public override float EffectDuration => OptionGroupSingleton<InjectorOptions>.Instance.CleanseDuration;
-    public override LoadableAsset<Sprite> Sprite => NewModAsset.InjectIcon;
+    public override LoadableAsset<Sprite> Sprite => NewModAsset.CleanseButton;
 
     public override bool Enabled(RoleBehaviour role)
     {

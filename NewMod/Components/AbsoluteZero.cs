@@ -75,7 +75,7 @@ public sealed class AbsoluteZero(IntPtr ptr) : MonoBehaviour(ptr)
         effect.IceMaterial.SetFloat(Shader.PropertyToID("_EffectTime"), effect.Glass.AnimationTime);
         for (var i = 0; i < map.Depths.Length; i++)
         {
-            var texture = new LoadableBundleAsset<Texture2D>($"Assets/Texture2D/FrozenDominion/{mapName}{i.ToString(CultureInfo.InvariantCulture)}.png", NewModAsset.Bundle).LoadAsset();
+            var texture = new LoadableBundleAsset<Texture2D>($"{mapName}{i.ToString(CultureInfo.InvariantCulture)}.png", NewModAsset.Bundle).LoadAsset();
             effect.AddLayer(texture, position, map.Minimum, map.Depths[i]);
         }
         effect.Radius += 1.6f * Mathf.Max(0.02f, effect.IceMaterial.GetFloat(Shader.PropertyToID("_EdgeSoftness")));

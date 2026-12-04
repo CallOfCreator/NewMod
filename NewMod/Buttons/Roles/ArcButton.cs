@@ -29,7 +29,7 @@ public class ArcButton : CustomActionButton, IEnergyAbility
 
     public override ButtonLocation Location => ButtonLocation.BottomLeft;
 
-    public override LoadableAsset<Sprite> Sprite => NewModAsset.Slash;
+    public override LoadableAsset<Sprite> Sprite => NewModAsset.ArcButton;
 
     protected override void FixedUpdate(PlayerControl playerControl)
     {
