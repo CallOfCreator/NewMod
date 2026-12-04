@@ -9,7 +9,7 @@ namespace NewMod.Options.Roles.S1;
 [MiraIgnore]
 public class MirrorBladeOptions : AbstractOptionGroup<MirrorBladeRole>
 {
-    public override string GroupName => "MirrorBlade Settings";
+    public override string GroupName => MiraLocaleManager.Get("NewMod.Options.Group.Mirrorblade");
 
     [ModdedNumberOption("Reflect Cooldown", 5f, 60f, suffixType: MiraNumberSuffixes.Seconds)]
     public float ReflectCooldown { get; set; } = 30f;

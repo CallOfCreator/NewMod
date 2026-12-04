@@ -8,8 +8,8 @@ namespace NewMod.Options.Roles.S1;
 [MiraIgnore]
 public class VerifierOptions : AbstractOptionGroup<VerifierRole>
 {
-    public override string GroupName => "Verifier Settings";
+    public override string GroupName => MiraLocaleManager.Get("NewMod.Options.Group.Verifier");
 
-    [ModdedNumberOption("Near Body Radius", 1f, 8f, 0.5f)]
+    [ModdedNumberOption("NewMod.Options.Verifier.NearBodyRadius", 1f, 8f, 0.5f)]
     public float NearBodyRadius { get; set; } = 3f;
 }
