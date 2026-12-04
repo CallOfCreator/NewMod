@@ -1,145 +1,152 @@
 using System;
-using System.Collections;
-using System.Collections.Generic;
 using System.Reflection;
-using System.Linq;
 using MiraAPI.Events;
 using MiraAPI.Events.Vanilla.Gameplay;
-using MiraAPI.Events.Vanilla.Meeting;
-using NewMod.Buttons.Revenant;
 using NewMod.Components;
+using NewMod.GeneralEvents;
 using NewMod.Modifiers;
 using NewMod.Roles.CrewmateRoles;
 using NewMod.Roles.ImpostorRoles;
+using NewMod.Roles.ImpostorRoles.S1;
 using NewMod.Roles.NeutralRoles;
+using NewMod.Roles.NeutralRoles.S1;
 using NewMod.Utilities;
-using UnityEngine;
+using Object = UnityEngine.Object;
 
 namespace NewMod;
 
+[RegisterEventContainer]
 public static class NewModEventHandler
 {
-    public static void RegisterEventsLogs()
+    public static void RegisterHandlers()
     {
-        var type = typeof(MiraEventManager);
-        var field = type.GetField("EventWrappers", BindingFlags.NonPublic | BindingFlags.Static);
-        var wrappersObject = field.GetValue(null);
-        if (wrappersObject is not IDictionary wrappersByEvent || wrappersByEvent.Count == 0)
+        Type[] types =
+        [
+            typeof(MatchSummaryTracker),
+            typeof(Buttons.Roles.CallWraithButton),
+            typeof(Buttons.Roles.OfferChampionButton),
+            typeof(GeneralEvents.Season1.AbilityExchangeGE),
+            typeof(Modifiers.ExplosiveModifier),
+            typeof(Modifiers.StickyModifier),
+            typeof(Patches.ImpostorChatPatch),
+            typeof(Patches.MeetingAbilityPatch),
+            typeof(Patches.NewBot.NewBotGameOverPatch),
+            typeof(Roles.CrewmateRoles.Aegis),
+            typeof(Roles.CrewmateRoles.Beacon),
+            typeof(Roles.CrewmateRoles.DoubleAgent),
+            typeof(Roles.CrewmateRoles.Specialist),
+            typeof(Roles.CrewmateRoles.S1.WardenRole),
+            typeof(Roles.ImpostorRoles.Revenant),
+            typeof(Roles.NeutralRoles.EgoistRole),
+            typeof(Roles.NeutralRoles.EnergyThief),
+            typeof(Roles.NeutralRoles.Shade),
+            typeof(Roles.ImpostorRoles.Tyrant),
+        ];
+
+        foreach (var type in types)
+            RegisterEvents(type);
+    }
+
+    public static void RegisterEvents(Type type)
+    {
+        foreach (var method in type.GetMethods(BindingFlags.Static | BindingFlags.Public | BindingFlags.NonPublic | BindingFlags.DeclaredOnly))
         {
-            return;
+            var attribute = method.GetCustomAttribute<RegisterEventAttribute>();
+            if (attribute == null)
+                continue;
+
+            var parameters = method.GetParameters();
+            if (parameters.Length != 1 || !parameters[0].ParameterType.IsSubclassOf(typeof(MiraEvent)))
+                continue;
+
+            MiraEventManager.RegisterEventHandler(parameters[0].ParameterType, method, attribute.Priority, attribute.InvokeOnSubtype);
         }
-
-        var builder = new System.Text.StringBuilder();
-        builder.AppendLine("=== Registered NewMod Events ===");
-
-        foreach (DictionaryEntry entry in wrappersByEvent)
-        {
-            var eventType = entry.Key as Type;
-            var lines = new List<string>();
-
-            if (entry.Value is IEnumerable wrappers)
-            {
-                foreach (var wrapper in wrappers)
-                {
-                    if (wrapper == null) continue;
-
-                    var wrapperType = wrapper.GetType();
-                    var eventHandlerProperty = wrapperType.GetProperty("EventHandler", BindingFlags.Public | BindingFlags.Instance);
-                    var priorityProperty = wrapperType.GetProperty("Priority", BindingFlags.Public | BindingFlags.Instance);
-                    var handler = eventHandlerProperty.GetValue(wrapper) as Delegate;
-                    var priority = priorityProperty.GetValue(wrapper) as int? ?? 0;
-                    var method = handler.Method;
-
-                    lines.Add($" [{priority}] {method.DeclaringType.FullName}.{method.Name}()");
-                }
-            }
-
-            builder.AppendLine($"{eventType.FullName}  (handlers: {lines.Count})");
-            foreach (var line in lines)
-            {
-                builder.AppendLine(line);
-            }
-        }
-
-        NewMod.Instance.Log.LogInfo(builder.ToString());
     }
 
     public static void ResetMatchState()
     {
         Utils.ResetKillTracking();
-        Utils.ResetDrainCount();
-        Utils.ResetMissionSuccessCount();
-        Utils.ResetMissionFailureCount();
-        Utils.ResetInjections();
-        Utils.ResetStrikeCount();
-        Utils.waitingPlayers.Clear();
+        EnergyThief.ResetState();
+        InjectorUtilities.Reset();
         Utils.savedPlayerRoles.Clear();
-        Utils.MissionTimer.Clear();
-        Utils.savedTasks.Clear();
 
         PranksterUtilities.ResetReportCount();
         WraithCallerUtilities.ClearAll();
         Shade.ShadeKills.Clear();
-        Revenant.ResetAllStates();
+        Revenant.Phases.Clear();
+        Revenant.PhaseExpiresAt.Clear();
+        Revenant.Bodies.Clear();
+        Revenant.PendingDoomTargets.Clear();
         NecromancerRole.RevivedPlayers.Clear();
-
-        CoroutinesHelper.bodiesCreated.Clear();
-        CoroutinesHelper.drainCount.Clear();
-        PendingEffectManager.pendingEffects.Clear();
-        DoomAwakening.killedPlayers.Clear();
+        VerifierUtilities.Reset(true, false);
 
         StickyModifier.ResetState();
-        FearPulseArea.AffectedPlayers.Clear();
-        FearPulseArea._speedNotifShown.Clear();
-        FearPulseArea._visionNotifShown.Clear();
-        AegisUtilities.ActiveOwners.Clear();
+        FearPulseArea.ResetState();
 
         foreach (var shield in ShieldArea._active.ToArray())
         {
             if (shield)
-            {
-                UnityEngine.Object.Destroy(shield.gameObject);
-            }
+                Object.Destroy(shield.gameObject);
         }
 
         ShieldArea._active.Clear();
 
         Tyrant.ResetState();
-        OverloadRole.ResetState();
-        SpecialAgent.AssignedPlayer = null;
+        TerminatorRole.ResetState();
+        MirrorBladeRole.ArmedReflections.Clear();
+        MirrorBladeRole.Reflecting = false;
 
-        Beacon.charges = 0;
-        Beacon.grantedFromTasks = 0;
-        Beacon.lastCompletedTasks = 0;
-        Beacon.cooldownUntil = 0f;
-        Beacon.pulseUntil = 0f;
+        Beacon.Reset();
+
+        GeneralEventManager.Reset();
+    }
+
+    [RegisterEvent]
+    public static void OnRoleAssigned(SetRoleEvent evt)
+    {
+        if (!evt.Player.AmOwner || evt.Player.Data.Role.IsImpostor)
+            return;
+
+        PlayerTask header = null;
+        foreach (var task in evt.Player.myTasks)
+        {
+            if (task && task.name == "ImpostorRole")
+            {
+                header = task;
+                break;
+            }
+        }
+
+        if (!header)
+            return;
+
+        evt.Player.myTasks.Remove(header);
+        Object.Destroy(header.gameObject);
     }
 
     [RegisterEvent]
     public static void OnRoundStart(RoundStartEvent evt)
     {
         if (!evt.TriggeredByIntro)
-        {
             return;
-        }
 
-        HudManager.Instance.Chat.enabled = false;
-        VisionaryUtilities.DeleteAllScreenshots();
+        if (!PlayerControl.LocalPlayer.Data.Role.IsImpostor)
+        {
+            for (var i = PlayerControl.LocalPlayer.myTasks.Count - 1; i >= 0; i--)
+            {
+                var task = PlayerControl.LocalPlayer.myTasks[i];
+                if (task && task.name == "ImpostorRole")
+                {
+                    PlayerControl.LocalPlayer.myTasks.RemoveAt(i);
+                    Object.Destroy(task.gameObject);
+                }
+            }
+        }
     }
 
     [RegisterEvent]
-    public static void OnMeetingStart(StartMeetingEvent evt)
+    public static void OnAfterMurder(AfterMurderEvent evt)
     {
-        if (evt.MeetingHud != null)
-        {
-            HudManager.Instance.Chat.enabled = true;
-        }
-    }
-
-    [RegisterEvent(100)]
-    public static void OnGameEnd(GameEndEvent evt)
-    {
-        ResetMatchState();
-        VisionaryUtilities.DeleteAllScreenshots();
+        Utils.RecordOnKill(evt.Source, evt.Target);
     }
 }
